@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!post) return { title: 'غير موجود' };
   
   return {
-    title: `${post.title} | مدونة مسبار`,
+    title: `${post.title} | مدونة سفير`,
     description: post.description,
     alternates: { canonical: `https://misbar.de/blog/${params.slug}` },
   };

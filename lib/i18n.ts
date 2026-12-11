@@ -2,7 +2,7 @@ export type Lang = 'ar' | 'en'
 
 const ar = {
   nav: {
-    brand: 'مِسبار',
+    brand: 'سفير',
     links: [
       { href: '#services', label: 'خدماتنا' },
       { href: '#why-us', label: 'لماذا نحن' },
@@ -105,7 +105,7 @@ const ar = {
     submit: 'إرسال الطلب',
     submitting: 'جارٍ الإرسال...',
     successTitle: 'تم استلام طلبك بنجاح',
-    successText: 'شكراً لثقتك بمِسبار. سيتواصل معك أحد مستشارينا عبر واتساب خلال 24 ساعة.',
+    successText: 'شكراً لثقتك بسفير. سيتواصل معك أحد مستشارينا عبر واتساب خلال 24 ساعة.',
     newRequest: 'إرسال طلب جديد',
     perks: ['رد خلال 24 ساعة', 'بدون أي التزام', 'فحص VIN مجاني'],
   },
@@ -116,7 +116,7 @@ const ar = {
     whatsapp: 'واتساب',
     email: 'البريد',
     location: 'فرانكفورت، ألمانيا',
-    legal: '© 2025 مِسبار. جميع الحقوق محفوظة. وسيط توريد مستقل.',
+    legal: '© 2025 سفير. جميع الحقوق محفوظة. وسيط توريد مستقل.',
   },
 }
 
@@ -124,7 +124,7 @@ export type Dictionary = typeof ar
 
 const en: Dictionary = {
   nav: {
-    brand: 'Misbar',
+    brand: 'Safeer',
     links: [
       { href: '#services', label: 'Services' },
       { href: '#why-us', label: 'Why Us' },
@@ -167,7 +167,7 @@ const en: Dictionary = {
   },
   why: {
     eyebrow: 'Why Us',
-    title: 'Why Choose Misbar?',
+    title: 'Why Choose Safeer?',
     description: 'German precision at every step — from VIN verification to the part landing in your hands.',
     items: [
       { title: 'Upfront VIN Check', text: 'We verify part compatibility with your car via VIN before any purchase.' },
@@ -227,7 +227,7 @@ const en: Dictionary = {
     submit: 'Send Request',
     submitting: 'Sending...',
     successTitle: 'Your request has been received',
-    successText: 'Thank you for trusting Misbar. One of our advisors will contact you on WhatsApp within 24 hours.',
+    successText: 'Thank you for trusting Safeer. One of our advisors will contact you on WhatsApp within 24 hours.',
     newRequest: 'Send another request',
     perks: ['Reply within 24 hours', 'No obligation', 'Free VIN check'],
   },
@@ -238,7 +238,7 @@ const en: Dictionary = {
     whatsapp: 'WhatsApp',
     email: 'Email',
     location: 'Frankfurt, Germany',
-    legal: '© 2025 Misbar. All rights reserved. Independent sourcing broker.',
+    legal: '© 2025 Safeer. All rights reserved. Independent sourcing broker.',
   },
 }
 

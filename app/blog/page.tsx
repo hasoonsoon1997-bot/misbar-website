@@ -4,7 +4,7 @@ import { blogData } from '@/lib/blogData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'مدونة مسبار | دليلك لقطع غيار السيارات الألمانية',
+  title: 'مدونة سفير | دليلك لقطع غيار السيارات الألمانية',
   description: 'مقالات وأدلة شاملة حول صيانة وقطع غيار سيارات مرسيدس، BMW، أودي، وبورش. نصائح الخبراء من ألمانيا.',
   alternates: { canonical: 'https://misbar.de/blog' },
 };
@@ -19,7 +19,7 @@ export default function BlogIndex() {
           <ArrowLeft className="w-4 h-4" /> العودة للرئيسية
         </Link>
         
-        <h1 className="text-4xl md:text-5xl font-bold mb-6">مدونة مسبار</h1>
+        <h1 className="text-4xl md:text-5xl font-bold mb-6">مدونة سفير</h1>
         <p className="text-xl text-gray-400 mb-12">أدلة ونصائح من خبراء قطع غيار السيارات الألمانية.</p>
 
         <div className="grid gap-6 md:grid-cols-2">

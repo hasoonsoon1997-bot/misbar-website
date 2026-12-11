@@ -4,8 +4,8 @@ import { MessageCircle } from "lucide-react";
 
 export function WhatsAppButton() {
   // ضع رقم هاتفك هنا بصيغة دولية بدون أصفار أو علامة +
-  const phoneNumber = "4915786738185"; // غير هذا الرقم لرقمك الحقيقي
-  const message = "مرحباً مِسبار، أرغب في الاستفسار عن قطعة غيار.";
+  const phoneNumber = "491701234567"; // غير هذا الرقم لرقمك الحقيقي
+  const message = "مرحباً سفير، أرغب في الاستفسار عن خدمة الشحن.";
   
   const waLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 

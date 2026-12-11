@@ -31,7 +31,7 @@ export function Navbar() {
         {/* الشعار */}
         <Link href="/" className="flex items-center gap-3">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-yellow-500 text-black font-bold text-xl shadow-[0_0_15px_rgba(245,165,36,0.3)]">M</span>
-          <span className="font-bold text-xl text-white tracking-wide">مِسبار</span>
+          <span className="font-bold text-xl text-white tracking-wide">سفير</span>
         </Link>
 
         {/* روابط سطح المكتب */}

@@ -4,7 +4,7 @@ export function OrganizationSchema() {
   const data = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    "name": "مسبار | Misbar",
+    "name": "سفير | Safeer",
     "url": "https://misbar.de",
     "description": "وسيط توريد قطع غيار السيارات الألمانية الأصلية من فرانكفورت إلى دول الخليج.",
     "address": { "@type": "PostalAddress", "addressLocality": "Frankfurt", "addressCountry": "DE" },

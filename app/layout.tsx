@@ -9,14 +9,14 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://misbar.de"),
-  title: "مسبار | قطع غيار سيارات ألمانية أصلية من فرانكفورت",
+  title: "سفير | قطع غيار سيارات ألمانية أصلية من فرانكفورت",
   description: "وسيط توريد قطع غيار السيارات الألمانية الأصلية للورش والأفراد في الخليج. فحص VIN، شحن سريع 3-5 أيام، وأسعار تنافسية.",
   alternates: { canonical: "https://misbar.de" },
   openGraph: {
-    title: "مسبار | قطع غيار سيارات ألمانية أصلية",
+    title: "سفير | قطع غيار سيارات ألمانية أصلية",
     description: "توصيل قطع غيار أصلية من فرانكفورت إلى بابك في الخليج.",
     url: "https://misbar.de",
-    siteName: "مسبار",
+    siteName: "سفير",
     locale: "ar_SA",
     type: "website",
   },
