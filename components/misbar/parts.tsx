@@ -1,16 +1,11 @@
 "use client";
 
-import { Cpu, Cog, Radar, Monitor, Lightbulb, Fuel } from "lucide-react";
+import { Package, Monitor, ShieldCheck, PackageCheck, Cpu, Cog } from "lucide-react";
+import { useLanguage } from "./language-provider";
 
 export function Parts() {
-  const items = [
-    { name: "كمبيوترات المحرك (ECU)", desc: "وحدات تحكم أصلية لجميع الماركات الألمانية.", icon: Cpu },
-    { name: "وحدات الميكاترونيك", desc: "لناقل الحركة DSG و ZF.", icon: Cog },
-    { name: "الحساسات والرادارات", desc: "حساسات وقوف ورادارات مسافة وأكسجين.", icon: Radar },
-    { name: "الشاشات الرقمية", desc: "شاشات معلومات وترفيه أصلية ووحدات تحكم.", icon: Monitor },
-    { name: "وحدات الإضاءة", desc: "LED و Xenon ووحدات تحكم إضاءة أصلية.", icon: Lightbulb },
-    { name: "مضخات وحاقنات", desc: "مضخات وقود عالية الضغط وحاقنات دقيقة.", icon: Fuel },
-  ];
+  const { t } = useLanguage();
+  const icons = [Package, Monitor, ShieldCheck, PackageCheck, Cpu, Cog];
 
   return (
     <section id="parts" className="py-24 bg-[#05121F] relative overflow-hidden">
@@ -20,13 +15,13 @@ export function Parts() {
 
       <div className="container-x relative z-10">
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">القطع التي نركز عليها</h2>
-          <p className="mt-4 text-lg text-gray-400">قطع إلكترونية أصلية عالية القيمة وخفيفة الوزن</p>
+          <h2 className="text-3xl font-bold text-white sm:text-4xl">{t.parts.title}</h2>
+          <p className="mt-4 text-lg text-gray-400">{t.parts.description}</p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {items.map((item, i) => {
-            const Icon = item.icon;
+          {t.parts.items.map((item, i) => {
+            const Icon = icons[i];
             return (
               <div
                 key={i}
@@ -39,8 +34,8 @@ export function Parts() {
                   <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-yellow-500/10 text-yellow-500 mb-6 group-hover:scale-110 transition-transform">
                     <Icon className="h-8 w-8" />
                   </div>
-                  <h3 className="text-xl font-bold text-white mb-2">{item.name}</h3>
-                  <p className="text-sm text-gray-400 leading-relaxed">{item.desc}</p>
+                  <h3 className="text-xl font-bold text-white mb-2">{item.title}</h3>
+                  <p className="text-sm text-gray-400 leading-relaxed">{item.text}</p>
                 </div>
               </div>
             );

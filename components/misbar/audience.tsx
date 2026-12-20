@@ -1,8 +1,11 @@
 "use client";
 
 import { Wrench, UserCheck } from "lucide-react";
+import { useLanguage } from "./language-provider";
 
 export function Audience() {
+  const { t } = useLanguage();
+
   return (
     <section id="audience" className="py-24 bg-[#0B1F3A] relative overflow-hidden">
       {/* إضاءة خلفية */}
@@ -10,8 +13,8 @@ export function Audience() {
 
       <div className="container-x relative z-10">
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">لمن نقدم خدماتنا؟</h2>
-          <p className="mt-4 text-lg text-gray-400">خدمات مصممة لاحتياجك، سواء كنت ورشة أو فرداً</p>
+          <h2 className="text-3xl font-bold text-white sm:text-4xl">{t.audience.title}</h2>
+          <p className="mt-4 text-lg text-gray-400">{t.audience.description}</p>
         </div>
 
         <div className="grid gap-8 md:grid-cols-2">
@@ -22,12 +25,10 @@ export function Audience() {
               <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-yellow-500/20 text-yellow-500 mb-6 group-hover:scale-110 transition-transform">
                 <Wrench className="h-8 w-8" />
               </div>
-              <h3 className="text-2xl font-bold text-white mb-4">للورش ومراكز الصيانة</h3>
-              <p className="text-gray-400 leading-relaxed">
-                مورد موثوق لقطع الغيار الإلكترونية التي تحتاجها ورشتك. نوفر وقتك، نضمن الأصالة، ونسرّع دورة عملك.
-              </p>
+              <h3 className="text-2xl font-bold text-white mb-4">{t.audience.cards[0].title}</h3>
+              <p className="text-gray-400 leading-relaxed">{t.audience.cards[0].desc}</p>
               <ul className="mt-6 space-y-3">
-                {["أسعار جملة تنافسية", "قطع أصلية بضمان", "توفير وقت البحث", "تتبع كامل للطلبات"].map((item, i) => (
+                {t.audience.cards[0].points.map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-sm text-gray-300">
                     <span className="h-1.5 w-1.5 rounded-full bg-yellow-500" />
                     {item}
@@ -44,12 +45,10 @@ export function Audience() {
               <div className="inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-500/20 text-blue-400 mb-6 group-hover:scale-110 transition-transform">
                 <UserCheck className="h-8 w-8" />
               </div>
-              <h3 className="text-2xl font-bold text-white mb-4">للأفراد أصحاب السيارات</h3>
-              <p className="text-gray-400 leading-relaxed">
-                احصل على القطعة الأصلية لسيارتك الألمانية دون عناء البحث أو مخاطر الشراء الخاطئ. نتحقق من التوافق ونشحن لبابك.
-              </p>
+              <h3 className="text-2xl font-bold text-white mb-4">{t.audience.cards[1].title}</h3>
+              <p className="text-gray-400 leading-relaxed">{t.audience.cards[1].desc}</p>
               <ul className="mt-6 space-y-3">
-                {["فحص VIN قبل الشراء", "أسعار أفضل من الوكيل", "شحن سريع مباشر", "دعم بالعربية"].map((item, i) => (
+                {t.audience.cards[1].points.map((item, i) => (
                   <li key={i} className="flex items-center gap-3 text-sm text-gray-300">
                     <span className="h-1.5 w-1.5 rounded-full bg-blue-400" />
                     {item}

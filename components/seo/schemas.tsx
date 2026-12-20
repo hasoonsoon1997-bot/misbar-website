@@ -1,41 +1,39 @@
-import React from "react";
+const organization = {
+    "@type": "Organization",
+    "name": "Misbar",
+    "alternateName": "مسبار",
+    "url": "https://misbar.de",
+    "description": "Package forwarding from Germany to the GCC",
+    "address": { "@type": "PostalAddress", "addressLocality": "Frankfurt", "addressCountry": "DE" },
+    "areaServed": ["Germany", "Saudi Arabia", "UAE", "Kuwait", "Qatar", "Bahrain"],
+  };
 
 export function OrganizationSchema() {
   const data = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    "name": "سفير | Safeer",
-    "url": "https://misbar.de",
-    "description": "وسيط توريد قطع غيار السيارات الألمانية الأصلية من فرانكفورت إلى دول الخليج.",
-    "address": { "@type": "PostalAddress", "addressLocality": "Frankfurt", "addressCountry": "DE" },
-    "areaServed": ["Saudi Arabia", "United Arab Emirates", "Kuwait", "Qatar", "Bahrain"]
+    ...organization,
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
-export function ProductSchema({ name, sku, brand, price }: { name: string, sku: string, brand: string, price: string }) {
+export function ServiceSchema() {
   const data = {
     "@context": "https://schema.org",
-    "@type": "Product",
-    "name": name,
-    "sku": sku,
-    "brand": { "@type": "Brand", "name": brand },
-    // ✅ إضافة الصورة (مطلوبة لكي يختفي الخطأ الحرج)
-    "image": "https://misbar.de/og-image.jpg", 
-    "description": "قطعة غيار أصلية متوفرة للشحن من فرانكفورت إلى الخليج.",
-    "offers": { 
-      "@type": "Offer", 
-      "priceCurrency": "EUR", 
-      "price": price, 
-      "availability": "https://schema.org/InStock",
-      // ✅ إضافة رابط الشراء (مطلوب أحياناً)
-      "url": "https://misbar.de" 
-    }
+    "@type": "Service",
+    "name": "Package Forwarding",
+    "provider": organization,
+    "areaServed": ["Saudi Arabia", "UAE", "Kuwait", "Qatar", "Bahrain"],
   };
   return <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(data) }} />;
 }
 
-export function FAQPageSchema({ faqs }: { faqs: { question: string, answer: string }[] }) {
+export function FAQPageSchema() {
+  const faqs = [
+    { question: "كيف أحصل على عنوان ألماني؟", answer: "بعد التسجيل نمنحك عنواناً في فرانكفورت تستخدمه في كل المتاجر." },
+    { question: "كم تكلفة الشحن إلى السعودية؟", answer: "تبدأ من 9.5 يورو لكل كجم + 15 يورو رسوم تجهيز." },
+    { question: "هل تجمعون عدة طرود؟", answer: "نعم، نجمع كل الطرود في صندوق واحد لتوفير الشحن." },
+    { question: "كم تستغرق مدة التوصيل؟", answer: "3 إلى 5 أيام عمل عبر الشحن الجوي." },
+  ];
   const data = {
     "@context": "https://schema.org",
     "@type": "FAQPage",

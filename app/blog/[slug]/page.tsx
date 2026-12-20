@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
   if (!post) return { title: 'غير موجود' };
   
   return {
-    title: `${post.title} | مدونة سفير`,
+    title: `${post.title} | مدونة مسبار`,
     description: post.description,
     alternates: { canonical: `https://misbar.de/blog/${params.slug}` },
   };
@@ -46,9 +46,9 @@ export default function BlogPost({ params }: { params: { slug: string } }) {
         />
         
         <div className="mt-12 pt-8 border-t border-white/10 text-center">
-          <h3 className="text-2xl font-bold mb-4">هل تحتاج قطعة غيار أصلية؟</h3>
+          <h3 className="text-2xl font-bold mb-4">هل تحتاج إلى شحن مشترياتك من أوروبا؟</h3>
           <Link href="/#rfq" className="inline-flex items-center justify-center rounded-xl bg-yellow-500 px-8 py-3 text-lg font-bold text-black hover:bg-yellow-400 transition-all">
-            اطلب عرض سعر
+            احسب تكلفة الشحن
           </Link>
         </div>
       </div>

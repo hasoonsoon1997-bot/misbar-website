@@ -1,16 +1,11 @@
 "use client";
 
 import { ShieldCheck, Plane, ReceiptText, Cpu, Headphones, PackageCheck } from "lucide-react";
+import { useLanguage } from "./language-provider";
 
 export function WhyUs() {
-  const cards = [
-    { title: "فحص VIN مسبق", desc: "نتحقق من توافق القطعة مع رقم هيكل سيارتك قبل الشراء.", icon: ShieldCheck },
-    { title: "شحن جوي سريع", desc: "من فرانكفورت مباشرة إلى بابك خلال 3-5 أيام عمل.", icon: Plane },
-    { title: "أسعار وفواتير أصلية", desc: "أقل من الوكيل، مع فواتير ألمانية رسمية تثبت الأصالة.", icon: ReceiptText },
-    { title: "قطع إلكترونية موثوقة", desc: "تخصص في ECU والحساسات ووحدات الميكاترونيك والشاشات.", icon: Cpu },
-    { title: "خدمة مخصصة", desc: "تواصل مباشر بالعربية مع فريقنا في ألمانيا.", icon: Headphones },
-    { title: "متابعة حتى التسليم", desc: "تتبع كامل للشحنة وتواصل مستمر حتى الاستلام.", icon: PackageCheck },
-  ];
+  const { t } = useLanguage();
+  const icons = [ShieldCheck, PackageCheck, Plane, ReceiptText, Cpu, Headphones];
 
   return (
     <section id="why" className="py-24 bg-gradient-to-b from-black via-[#0B1F3A] to-black relative overflow-hidden">
@@ -20,13 +15,13 @@ export function WhyUs() {
 
       <div className="container-x relative z-10">
         <div className="mx-auto max-w-2xl text-center mb-16">
-          <h2 className="text-3xl font-bold text-white sm:text-4xl">لماذا تختارنا؟</h2>
-          <p className="mt-4 text-lg text-gray-400">ستة أسباب تجعلنا شريكك الأول</p>
+          <h2 className="text-3xl font-bold text-white sm:text-4xl">{t.why.title}</h2>
+          <p className="mt-4 text-lg text-gray-400">{t.why.description}</p>
         </div>
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {cards.map((card, i) => {
-            const Icon = card.icon;
+          {t.why.items.map((card, i) => {
+            const Icon = icons[i];
             return (
               <div
                 key={i}
@@ -40,7 +35,7 @@ export function WhyUs() {
                     <Icon className="h-7 w-7" />
                   </div>
                   <h3 className="text-xl font-bold text-white mb-3">{card.title}</h3>
-                  <p className="text-sm text-gray-400 leading-relaxed">{card.desc}</p>
+                  <p className="text-sm text-gray-400 leading-relaxed">{card.text}</p>
                 </div>
               </div>
             );

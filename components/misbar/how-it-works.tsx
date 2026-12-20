@@ -11,7 +11,7 @@ export function HowItWorks() {
   const { t } = useLanguage()
 
   return (
-    <section id="how-it-works" aria-labelledby="how-title" className="relative scroll-mt-20 overflow-hidden bg-navy py-20 md:py-28">
+    <section id="how" aria-labelledby="how-title" className="relative scroll-mt-20 overflow-hidden bg-navy py-20 md:py-28">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_50%_60%_at_50%_100%,rgba(245,165,36,0.12),transparent_70%)]"

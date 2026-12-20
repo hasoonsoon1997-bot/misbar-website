@@ -4,13 +4,13 @@ import { blogData } from '@/lib/blogData';
 import { Metadata } from 'next';
 
 export const metadata: Metadata = {
-  title: 'مدونة سفير | دليلك لقطع غيار السيارات الألمانية',
-  description: 'مقالات وأدلة شاملة حول صيانة وقطع غيار سيارات مرسيدس، BMW، أودي، وبورش. نصائح الخبراء من ألمانيا.',
+  title: 'مدونة مسبار | الشحن وإعادة توجيه الطرود',
+  description: 'أدلة ونصائح حول الشحن والتسوق من أوروبا إلى الخليج.',
   alternates: { canonical: 'https://misbar.de/blog' },
 };
 
 export default function BlogIndex() {
-  const posts = Object.entries(blogData).map(([slug, post]: [string, any]) => ({ slug, ...post }));
+  const posts = Object.entries(blogData).map(([slug, post]) => ({ slug, ...post }));
 
   return (
     <main className="min-h-screen bg-[#05121F] text-white pt-24 pb-16" dir="rtl">
@@ -19,8 +19,8 @@ export default function BlogIndex() {
           <ArrowLeft className="w-4 h-4" /> العودة للرئيسية
         </Link>
         
-        <h1 className="text-4xl md:text-5xl font-bold mb-6">مدونة سفير</h1>
-        <p className="text-xl text-gray-400 mb-12">أدلة ونصائح من خبراء قطع غيار السيارات الألمانية.</p>
+        <h1 className="text-4xl md:text-5xl font-bold mb-6">مدونة مسبار</h1>
+        <p className="text-xl text-gray-400 mb-12">أدلة ونصائح حول الشحن والتسوق من أوروبا إلى الخليج.</p>
 
         <div className="grid gap-6 md:grid-cols-2">
           {posts.map((post) => (

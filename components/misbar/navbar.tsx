@@ -3,10 +3,12 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { Menu, X, Globe } from "lucide-react";
+import { useLanguage } from "./language-provider";
 
 export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const { t, toggleLang } = useLanguage();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -14,15 +16,7 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const links = [
-    { name: "خدماتنا", href: "/#audience" },
-    { name: "قطع مرسيدس", href: "/parts/mercedes" },
-    { name: "قطع BMW", href: "/parts/bmw" },
-    { name: "قطع أودي", href: "/parts/audi" },
-    { name: "قطع بورش", href: "/parts/porsche" },
-    { name: "المدونة", href: "/blog" },
-    { name: "الشحن والجمارك", href: "/#shipping" },
-  ];
+  const links = t.nav.links.map(({ href, label }) => ({ name: label, href }));
 
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 bg-[#05121F]/90 backdrop-blur-xl border-b border-white/10 ${scrolled ? 'shadow-lg' : ''}`}>
@@ -31,7 +25,7 @@ export function Navbar() {
         {/* الشعار */}
         <Link href="/" className="flex items-center gap-3">
           <span className="grid h-10 w-10 place-items-center rounded-xl bg-yellow-500 text-black font-bold text-xl shadow-[0_0_15px_rgba(245,165,36,0.3)]">M</span>
-          <span className="font-bold text-xl text-white tracking-wide">سفير</span>
+          <span className="font-bold text-xl text-white tracking-wide">{t.nav.brand}</span>
         </Link>
 
         {/* روابط سطح المكتب */}
@@ -45,12 +39,12 @@ export function Navbar() {
 
         {/* الأزرار */}
         <div className="hidden lg:flex items-center gap-4">
-          <button className="flex items-center gap-1 text-sm font-medium text-gray-300 hover:text-white transition-colors">
+          <button onClick={toggleLang} aria-label={t.nav.toggleLabel} className="flex items-center gap-1 text-sm font-medium text-gray-300 hover:text-white transition-colors">
             <Globe className="w-4 h-4" />
-            EN
+            {t.nav.toggle}
           </button>
-          <Link href="/#rfq" className="rounded-xl bg-yellow-500 px-6 py-2.5 text-sm font-bold text-black transition-all hover:bg-yellow-400 hover:scale-105 shadow-[0_0_15px_rgba(245,165,36,0.2)]">
-            اطلب عرض سعر
+          <Link href="#rfq" className="rounded-xl bg-yellow-500 px-6 py-2.5 text-sm font-bold text-black transition-all hover:bg-yellow-400 hover:scale-105 shadow-[0_0_15px_rgba(245,165,36,0.2)]">
+            {t.nav.cta}
           </Link>
         </div>
 
@@ -69,8 +63,8 @@ export function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <Link href="/#rfq" onClick={() => setIsOpen(false)} className="mt-4 rounded-xl bg-yellow-500 px-6 py-3 text-center text-sm font-bold text-black">
-              اطلب عرض سعر
+            <Link href="#rfq" onClick={() => setIsOpen(false)} className="mt-4 rounded-xl bg-yellow-500 px-6 py-3 text-center text-sm font-bold text-black">
+              {t.nav.cta}
             </Link>
           </div>
         </div>
