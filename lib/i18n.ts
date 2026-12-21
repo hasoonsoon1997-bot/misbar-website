@@ -85,8 +85,8 @@ const ar = {
   },
   form: {
     eyebrow: 'احسب تكلفة الشحن',
-    title: 'احسب تكلفة الشحن',
-    description: 'أرسل تفاصيل طردك وسنتواصل معك قريباً.',
+    title: 'أرسل طردك إلينا',
+    description: 'بعد اختيار الناقل من الحاسبة أعلاه، أكمل بياناتك وسنتواصل معك لتأكيد الطلب.',
     customerType: 'نوع العميل',
     workshop: 'تاجر',
     individual: 'فرد',
@@ -223,8 +223,8 @@ const en: Dictionary = {
   },
   form: {
     eyebrow: 'Calculate Shipping',
-    title: 'Calculate Shipping',
-    description: 'Send your parcel details and we will contact you shortly.',
+    title: 'Send your parcel to us',
+    description: "After choosing a carrier above, complete your details and we'll confirm the order.",
     customerType: 'Customer type',
     workshop: 'Business',
     individual: 'Individual',

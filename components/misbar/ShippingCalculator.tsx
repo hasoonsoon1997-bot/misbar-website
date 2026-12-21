@@ -15,6 +15,13 @@ interface ShippingRate {
   currency: string
 }
 
+interface SelectedRate {
+  carrier: string
+  service: string
+  priceEur: number
+  days: string
+}
+
 interface RateResponse {
   success: boolean
   rates?: ShippingRate[]
@@ -27,7 +34,7 @@ const FALLBACK_RATES = [
 ]
 const FALLBACK_ENABLED = process.env.NEXT_PUBLIC_SHIPPING_FALLBACK !== 'false'
 
-export function ShippingCalculator() {
+export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: SelectedRate) => void }) {
   const { lang, dir } = useLanguage()
   const isArabic = lang === 'ar'
   const [countryCode, setCountryCode] = useState<(typeof COUNTRIES)[number]['code']>('SA')
@@ -39,6 +46,9 @@ export function ShippingCalculator() {
   const [usingFallback, setUsingFallback] = useState(false)
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState('')
+  const configurationWarning = isArabic
+    ? 'الأسعار تقديرية بناءً على متوسطات الناقلين. سنؤكد السعر النهائي عند الطلب.'
+    : "Rates are estimates based on carrier averages. We'll confirm the final price on request."
 
   const selectedCountry = COUNTRIES.find((country) => country.code === countryCode)!
   const parsedWeight = Number(weightKg)
@@ -94,7 +104,11 @@ export function ShippingCalculator() {
       if (!response.ok || !result.success || !result.rates?.length) {
         setRates(FALLBACK_ENABLED ? fallbackRates : null)
         setUsingFallback(FALLBACK_ENABLED)
-        setError(result.error || (isArabic ? 'تعذّر جلب الأسعار المباشرة.' : 'Live rates could not be retrieved.'))
+        setError(
+          result.error === 'Live shipping rates are not configured.'
+            ? configurationWarning
+            : result.error || (isArabic ? 'تعذّر جلب الأسعار المباشرة.' : 'Live rates could not be retrieved.'),
+        )
         return
       }
 
@@ -228,7 +242,8 @@ export function ShippingCalculator() {
             {error}
             {usingFallback && (
               <span className="ms-1">
-                {isArabic ? 'نعرض الأسعار التقديرية البديلة.' : 'Showing estimated fallback rates.'}
+                {error !== configurationWarning &&
+                  (isArabic ? 'نعرض الأسعار التقديرية البديلة.' : 'Showing estimated fallback rates.')}
               </span>
             )}
           </p>
@@ -293,6 +308,16 @@ export function ShippingCalculator() {
                           ? 'مدة التوصيل غير متاحة'
                           : 'Delivery estimate unavailable'}
                     </p>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        onSelectRate({ ...rate, days: rate.days === null ? '' : String(rate.days) })
+                        document.getElementById('rfq')?.scrollIntoView({ behavior: 'smooth' })
+                      }}
+                      className="mt-5 w-full rounded-xl border border-yellow-500/40 px-4 py-3 text-sm font-semibold text-yellow-400 transition hover:bg-yellow-500/10"
+                    >
+                      {isArabic ? 'اختر هذا الناقل' : 'Choose this carrier'}
+                    </button>
                   </motion.article>
                 )
               })}

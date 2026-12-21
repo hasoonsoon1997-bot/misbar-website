@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from 'react'
 import { LanguageProvider } from '@/components/misbar/language-provider'
 import { useLanguage } from '@/components/misbar/language-provider'
 import { Navbar } from '@/components/misbar/navbar'
@@ -18,6 +19,12 @@ import { FAQPageSchema, ServiceSchema } from '@/components/seo/schemas'
 
 function HomeContent() {
   const { t } = useLanguage()
+  const [selectedRate, setSelectedRate] = useState<{
+    carrier: string
+    service: string
+    priceEur: number
+    days: string
+  } | null>(null)
 
   return (
     <>
@@ -42,8 +49,8 @@ function HomeContent() {
         <Parts />
         <ShippingInfo />
         <AdditionalServices />
-        <ShippingCalculator />
-        <RfqForm />
+        <ShippingCalculator onSelectRate={setSelectedRate} />
+        <RfqForm selectedRate={selectedRate} onClearRate={() => setSelectedRate(null)} />
       </main>
       <Footer />
       <WhatsAppButton />

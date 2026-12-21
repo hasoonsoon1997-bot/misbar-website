@@ -4,7 +4,20 @@ import { Send, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { useState } from "react";
 import { useLanguage } from "./language-provider";
 
-export function RfqForm() {
+interface SelectedRate {
+  carrier: string
+  service: string
+  priceEur: number
+  days: string
+}
+
+export function RfqForm({
+  selectedRate,
+  onClearRate,
+}: {
+  selectedRate: SelectedRate | null
+  onClearRate: () => void
+}) {
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const { t, lang } = useLanguage();
@@ -39,7 +52,7 @@ export function RfqForm() {
 
   if (isSubmitted) {
     return (
-      <section id="rfq" className="py-24 bg-gradient-to-b from-[#05121F] to-[#0B1F3A] relative overflow-hidden">
+      <section id="rfq" className="border-t border-yellow-500/20 bg-slate-900/40 py-24 relative overflow-hidden">
         <div className="container-x relative z-10 flex flex-col items-center justify-center min-h-[400px] text-center">
           <CheckCircle2 className="w-20 h-20 text-green-500 mb-6 animate-bounce" />
           <h2 className="text-3xl font-bold text-white mb-4">{t.form.successTitle}</h2>
@@ -50,7 +63,7 @@ export function RfqForm() {
   }
 
   return (
-    <section id="rfq" className="py-24 bg-gradient-to-b from-[#05121F] to-[#0B1F3A] relative overflow-hidden">
+    <section id="rfq" className="border-t border-yellow-500/20 bg-slate-900/40 py-24 relative overflow-hidden">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-yellow-500/5 rounded-full blur-[150px] pointer-events-none" />
 
       <div className="container-x relative z-10">
@@ -60,7 +73,36 @@ export function RfqForm() {
             <p className="mt-4 text-lg text-gray-400">{t.form.description}</p>
           </div>
 
+          {!selectedRate && (
+            <p className="mb-4 text-center text-sm text-gray-500">
+              {lang === "ar"
+                ? "اختر ناقلاً من الحاسبة أعلاه للحصول على سعر دقيق"
+                : "Select a carrier from the calculator above for an accurate quote."}
+            </p>
+          )}
+
           <form onSubmit={handleSubmit} className="p-8 sm:p-10 rounded-3xl bg-white/5 border border-white/10 backdrop-blur-xl shadow-2xl">
+            {selectedRate && (
+              <div className="mb-6 flex items-start justify-between gap-4 rounded-xl border border-yellow-500/30 bg-yellow-500/10 px-4 py-3 text-sm text-yellow-100">
+                <p>
+                  {lang === "ar" ? "الناقل المختار: " : "Selected carrier: "}
+                  {selectedRate.carrier} {selectedRate.service} — €{selectedRate.priceEur.toFixed(2)}
+                  {selectedRate.days
+                    ? ` — ${selectedRate.days} ${lang === "ar" ? "أيام" : "days"}`
+                    : ` — ${lang === "ar" ? "مدة التوصيل غير متاحة" : "Delivery estimate unavailable"}`}
+                </p>
+                <button
+                  type="button"
+                  onClick={onClearRate}
+                  className="shrink-0 text-xs font-semibold text-yellow-400 underline underline-offset-2"
+                >
+                  {lang === "ar" ? "تغيير" : "Change"}
+                </button>
+              </div>
+            )}
+            <input type="hidden" name="selected_carrier" value={selectedRate?.carrier ?? ""} />
+            <input type="hidden" name="selected_service" value={selectedRate?.service ?? ""} />
+            <input type="hidden" name="selected_price_eur" value={selectedRate?.priceEur ?? ""} />
             <div className="grid gap-6 sm:grid-cols-2">
               
               <div className="sm:col-span-2 flex gap-4 mb-2">
