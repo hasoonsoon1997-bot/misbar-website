@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Globe } from "lucide-react";
 import { useLanguage } from "./language-provider";
 
@@ -9,6 +10,7 @@ export function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { t, toggleLang } = useLanguage();
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => setScrolled(window.scrollY > 20);
@@ -16,7 +18,11 @@ export function Navbar() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const links = t.nav.links.map(({ href, label }) => ({ name: label, href }));
+  const links = t.nav.links.map(({ href, label }) => ({
+    name: label,
+    href: href.startsWith("#") && pathname !== "/" ? `/${href}` : href,
+  }));
+  const ctaHref = pathname === "/" ? "#rfq" : "/#rfq";
 
   return (
     <nav className={`fixed top-0 w-full z-50 transition-all duration-300 bg-[#05121F]/90 backdrop-blur-xl border-b border-white/10 ${scrolled ? 'shadow-lg' : ''}`}>
@@ -43,7 +49,7 @@ export function Navbar() {
             <Globe className="w-4 h-4" />
             {t.nav.toggle}
           </button>
-          <Link href="#rfq" className="rounded-xl bg-yellow-500 px-6 py-2.5 text-sm font-bold text-black transition-all hover:bg-yellow-400 hover:scale-105 shadow-[0_0_15px_rgba(245,165,36,0.2)]">
+          <Link href={ctaHref} className="rounded-xl bg-yellow-500 px-6 py-2.5 text-sm font-bold text-black transition-all hover:bg-yellow-400 hover:scale-105 shadow-[0_0_15px_rgba(245,165,36,0.2)]">
             {t.nav.cta}
           </Link>
         </div>
@@ -63,7 +69,7 @@ export function Navbar() {
                 {link.name}
               </Link>
             ))}
-            <Link href="#rfq" onClick={() => setIsOpen(false)} className="mt-4 rounded-xl bg-yellow-500 px-6 py-3 text-center text-sm font-bold text-black">
+            <Link href={ctaHref} onClick={() => setIsOpen(false)} className="mt-4 rounded-xl bg-yellow-500 px-6 py-3 text-center text-sm font-bold text-black">
               {t.nav.cta}
             </Link>
           </div>

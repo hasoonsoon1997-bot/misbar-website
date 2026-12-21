@@ -1,6 +1,7 @@
 "use client";
 
 import { CheckCircle2 } from "lucide-react";
+import { useLanguage } from "./language-provider";
 
 export function Hero({
   badge,
@@ -19,6 +20,8 @@ export function Hero({
   secondaryCta: string;
   trust: string[];
 }) {
+  const { lang } = useLanguage();
+
   return (
     <section id="top" className="relative overflow-hidden bg-black text-white min-h-[90vh] flex items-center">
       {/* خلفية سينمائية (صورة فاخرة مع حركة تكبير بطيئة) */}
@@ -59,6 +62,11 @@ export function Hero({
             <a href="#how" className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 bg-white/10 px-8 py-4 text-lg font-bold text-white backdrop-blur-md transition-all hover:bg-white/20">
               {secondaryCta}
             </a>
+          </div>
+
+          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-2 text-sm font-semibold text-yellow-300">
+            <span className="h-2 w-2 rounded-full bg-yellow-400" />
+            {lang === "ar" ? "تخزين مجاني لمدة 14 يومًا" : "14 days free storage"}
           </div>
 
           <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">

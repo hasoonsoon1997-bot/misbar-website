@@ -2,8 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 <url>
 <loc>https://misbar.de</loc>
-<lastmod>2026-12-20T18:50:30.501Z</lastmod>
+<lastmod>2026-12-21T05:04:02.612Z</lastmod>
 <changefreq>weekly</changefreq>
 <priority>1</priority>
+</url>
+<url>
+<loc>https://misbar.de/preise</loc>
+<lastmod>2026-12-21T05:04:02.612Z</lastmod>
+<changefreq>monthly</changefreq>
+<priority>0.9</priority>
 </url>
 </urlset>
