@@ -1,62 +1,85 @@
 "use client";
 
-import { Wrench, UserCheck } from "lucide-react";
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Check, UserCheck, Wrench } from "lucide-react";
 import { useLanguage } from "./language-provider";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function Audience() {
-  const { t } = useLanguage();
+  const sectionRef = useRef<HTMLElement>(null);
+  const { t, dir } = useLanguage();
+
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        const cards = gsap.utils.toArray<HTMLElement>("[data-reveal-card]", sectionRef.current);
+        gsap.from(cards, {
+          y: 28,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          ease: "power3.out",
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: "top 82%",
+            once: true,
+          },
+        });
+      });
+
+      return () => media.revert();
+    },
+    { scope: sectionRef },
+  );
 
   return (
-    <section id="services" className="relative overflow-hidden bg-[#F4F5F4] py-24 text-[#111613]">
-      {/* إضاءة خلفية */}
-      <div className="absolute top-0 right-1/4 h-96 w-96 rounded-full bg-[#1F7A5E]/5 blur-[120px]" />
+    <section
+      ref={sectionRef}
+      id="services"
+      className="relative w-full overflow-x-clip bg-[#F4F5F4] py-24 text-[#111613]"
+    >
+      <div aria-hidden="true" className="absolute right-1/4 top-0 h-96 w-96 rounded-full bg-[#1F7A5E]/5 blur-[120px]" />
 
       <div className="container-x relative z-10">
-        <div className="mx-auto max-w-2xl text-center mb-16">
+        <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
           <h2 className="text-3xl font-bold text-[#111613] sm:text-4xl">{t.audience.title}</h2>
           <p className="mt-4 text-lg text-[#4A5550]">{t.audience.description}</p>
         </div>
 
-        <div className="grid gap-8 md:grid-cols-2">
-          {/* بطاقة الورش */}
-          <div className="group relative overflow-hidden rounded-3xl border border-[#1F7A5E]/15 bg-[#FBF9F5] p-10 transition-all duration-300 hover:-translate-y-1 hover:border-[#1F7A5E]/40 hover:shadow-xl">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#1F7A5E]/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-            <div className="relative z-10">
-              <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1F7A5E]/10 text-[#0F4C3A] transition-transform group-hover:scale-110">
-                <Wrench className="h-8 w-8" />
-              </div>
-              <h3 className="mb-4 text-2xl font-bold text-[#111613]">{t.audience.cards[0].title}</h3>
-              <p className="leading-relaxed text-[#4A5550]">{t.audience.cards[0].desc}</p>
-              <ul className="mt-6 space-y-3">
-                {t.audience.cards[0].points.map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-sm text-[#4A5550]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#1F7A5E]" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          {t.audience.cards.map((card, index) => {
+            const Icon = index === 0 ? Wrench : UserCheck;
+            return (
+              <article
+                key={card.tag}
+                data-reveal-card
+                className="architectural-spotlight group relative overflow-hidden rounded-3xl border border-[#DCE2DE] bg-white p-7 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#0F4C3A] hover:shadow-xl sm:p-9"
+              >
+                <div className="relative z-10">
+                  <div className="mb-6 inline-flex size-14 items-center justify-center rounded-2xl bg-[#E6EFEA] text-[#0F4C3A] transition-transform duration-300 group-hover:scale-105">
+                    <Icon aria-hidden="true" className="size-7" />
+                  </div>
+                  <span className="mb-3 block text-xs font-bold tracking-[0.16em] text-[#1F7A5E]">{card.tag}</span>
+                  <h3 className="text-2xl font-bold text-[#111613]">{card.title}</h3>
+                  <p className="mt-4 leading-relaxed text-[#4A5550]">{card.desc}</p>
 
-          {/* بطاقة الأفراد */}
-          <div className="group relative overflow-hidden rounded-3xl border border-[#1F7A5E]/15 bg-white p-10 transition-all duration-300 hover:-translate-y-1 hover:border-[#1F7A5E]/40 hover:shadow-xl">
-            <div className="absolute inset-0 bg-gradient-to-br from-[#1F7A5E]/5 to-transparent opacity-0 transition-opacity group-hover:opacity-100" />
-            <div className="relative z-10">
-              <div className="mb-6 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-[#1F7A5E]/10 text-[#0F4C3A] transition-transform group-hover:scale-110">
-                <UserCheck className="h-8 w-8" />
-              </div>
-              <h3 className="mb-4 text-2xl font-bold text-[#111613]">{t.audience.cards[1].title}</h3>
-              <p className="leading-relaxed text-[#4A5550]">{t.audience.cards[1].desc}</p>
-              <ul className="mt-6 space-y-3">
-                {t.audience.cards[1].points.map((item, i) => (
-                  <li key={i} className="flex items-center gap-3 text-sm text-[#4A5550]">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#1F7A5E]" />
-                    {item}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
+                  <ul dir={dir} className="mt-6 space-y-3 text-right">
+                    {card.points.map((item) => (
+                      <li key={item} className="flex items-start gap-3 text-sm leading-6 text-[#4A5550]">
+                        <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-[#1F7A5E]" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -4,6 +4,37 @@
 
 @custom-variant dark (&:is(.dark *));
 
+.architectural-spotlight {
+  isolation: isolate;
+}
+
+.architectural-spotlight::before {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background: radial-gradient(
+    360px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%),
+    rgb(31 122 94 / 12%),
+    transparent 72%
+  );
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 240ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .architectural-spotlight:hover::before {
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .architectural-spotlight::before {
+    transition: none;
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-space-grotesk), var(--font-cairo), ui-sans-serif, system-ui, sans-serif;
   --font-arabic: var(--font-cairo), var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
