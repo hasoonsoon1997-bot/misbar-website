@@ -12,7 +12,6 @@ interface ShippingRate {
   service: string
   priceEur: number
   days: number | null
-  currency: string
 }
 
 interface SelectedRate {
@@ -72,7 +71,6 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
         100,
     ) / 100,
     days: rate.days,
-    currency: 'EUR',
   }))
 
   async function calculateRates(event: FormEvent<HTMLFormElement>) {

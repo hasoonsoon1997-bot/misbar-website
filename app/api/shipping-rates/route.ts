@@ -66,6 +66,7 @@ export async function POST(request: Request) {
 
     const token = process.env.SHIPPO_API_TOKEN
     if (!token) {
+      console.error('Shippo API token is missing.')
       return NextResponse.json(
         { success: false, error: 'Live shipping rates are not configured.' },
         { status: 503 },
@@ -75,11 +76,6 @@ export async function POST(request: Request) {
     const country = COUNTRIES.find((item) => item.code === body.countryCode)
     if (!country) {
       return NextResponse.json({ success: false, error: 'Unsupported destination country.' }, { status: 400 })
-    }
-
-    const usdPerEur = Number(process.env.EUR_USD_RATE ?? '1.08')
-    if (!Number.isFinite(usdPerEur) || usdPerEur <= 0) {
-      return NextResponse.json({ success: false, error: 'The EUR/USD conversion rate is invalid.' }, { status: 500 })
     }
 
     const weight = chargeableWeight(body.weightKg, body.lengthCm, body.widthCm, body.heightCm)
@@ -96,7 +92,7 @@ export async function POST(request: Request) {
           city: 'Frankfurt',
           zip: '60311',
           country: 'DE',
-          phone: '+49...',
+          phone: '+491701234567',
         },
         address_to: {
           country: body.countryCode,
@@ -120,6 +116,7 @@ export async function POST(request: Request) {
     })
 
     if (!response.ok) {
+      console.error(`Shippo rate request failed with HTTP ${response.status}.`)
       return NextResponse.json(
         { success: false, error: `Shippo could not calculate rates (HTTP ${response.status}).` },
         { status: 502 },
@@ -134,9 +131,9 @@ export async function POST(request: Request) {
       const carrier = carrierFor(rate.provider)
       const amount = typeof rate.amount === 'string' ? Number(rate.amount) : Number.NaN
       const currency = typeof rate.currency === 'string' ? rate.currency.toUpperCase() : ''
-      if (!carrier || !Number.isFinite(amount) || amount < 0 || !['EUR', 'USD'].includes(currency)) return []
+      if (!carrier || !Number.isFinite(amount) || amount < 0 || !currency) return []
 
-      const amountEur = currency === 'USD' ? amount / usdPerEur : amount
+      const amountEur = currency === 'EUR' ? amount : amount * 0.92
       const priceEur = Math.round(
         (amountEur * (1 + MARGIN) + SERVICE_FEE_EUR + country.processingFee) * 100,
       ) / 100
@@ -146,11 +143,11 @@ export async function POST(request: Request) {
         service: serviceName(rate.servicelevel),
         priceEur,
         days: estimatedDays(rate.estimated_days),
-        currency: 'EUR',
       }]
     })
 
     if (rates.length === 0) {
+      console.error('Shippo returned no supported UPS, DHL, or FedEx rates.')
       return NextResponse.json(
         { success: false, error: 'Shippo returned no supported UPS, DHL, or FedEx rates.' },
         { status: 502 },
@@ -158,8 +155,9 @@ export async function POST(request: Request) {
     }
 
     rates.sort((a, b) => a.priceEur - b.priceEur)
-    return NextResponse.json({ success: true, rates })
-  } catch {
+    return NextResponse.json({ success: true, rates: rates.slice(0, 5) })
+  } catch (error) {
+    console.error('Unable to retrieve live shipping rates from Shippo.', error)
     return NextResponse.json(
       { success: false, error: 'Unable to retrieve live shipping rates.' },
       { status: 502 },
