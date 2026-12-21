@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, type FormEvent } from 'react'
-import { AnimatePresence, motion } from 'framer-motion'
+import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { animate as animateValue, AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Clock3, LoaderCircle, Package, Ruler, Truck, Weight } from 'lucide-react'
 import { COUNTRIES, MARGIN, SERVICE_FEE_EUR } from '@/lib/shipping/rates'
 import { chargeableWeight } from '@/lib/shipping/volumetric'
@@ -32,6 +32,34 @@ const FALLBACK_RATES = [
   { carrier: 'Deutsche Post', service: 'Standard', base: 18, perKg: 7, days: 7 },
 ]
 const FALLBACK_ENABLED = process.env.NEXT_PUBLIC_SHIPPING_FALLBACK !== 'false'
+
+function AnimatedPrice({ value }: { value: number }) {
+  const [displayValue, setDisplayValue] = useState(value)
+  const previousValue = useRef(value)
+  const prefersReducedMotion = useReducedMotion()
+
+  useEffect(() => {
+    if (prefersReducedMotion) {
+      previousValue.current = value
+      setDisplayValue(value)
+      return
+    }
+
+    const controls = animateValue(previousValue.current, value, {
+      duration: 0.65,
+      ease: 'easeOut',
+      onUpdate: setDisplayValue,
+    })
+    previousValue.current = value
+    return () => controls.stop()
+  }, [prefersReducedMotion, value])
+
+  return (
+    <motion.p className="shrink-0 text-xl font-extrabold tabular-nums text-[#0F4C3A]" dir="ltr">
+      €{displayValue.toFixed(2)}
+    </motion.p>
+  )
+}
 
 export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: SelectedRate) => void }) {
   const { lang, dir } = useLanguage()
@@ -151,7 +179,7 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
               <select
                 value={countryCode}
                 onChange={(event) => setCountryCode(event.target.value as (typeof COUNTRIES)[number]['code'])}
-                className="mt-2 w-full rounded-xl border border-[#1F7A5E]/20 bg-[#FBF9F5] px-4 py-3 text-[#111613] outline-none transition focus:border-[#1F7A5E]"
+                className="mt-2 w-full rounded-xl border border-[#1F7A5E]/20 bg-[#FBF9F5] px-4 py-3 tabular-nums text-[#111613] outline-none transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#1F7A5E] focus:bg-white focus:ring-4 focus:ring-[#1F7A5E]/10"
               >
                 {COUNTRIES.map((country) => (
                   <option key={country.code} value={country.code}>
@@ -173,7 +201,7 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
                 required
                 value={weightKg}
                 onChange={(event) => setWeightKg(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-[#1F7A5E]/20 bg-[#FBF9F5] px-4 py-3 text-[#111613] outline-none transition focus:border-[#1F7A5E]"
+                className="mt-2 w-full rounded-xl border border-[#1F7A5E]/20 bg-[#FBF9F5] px-4 py-3 text-[#111613] outline-none transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#1F7A5E] focus:bg-white focus:ring-4 focus:ring-[#1F7A5E]/10"
                 dir="ltr"
               />
             </label>
@@ -198,7 +226,7 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
                       required
                       value={dimension.value}
                       onChange={(event) => dimension.setter(event.target.value)}
-                      className="mt-2 w-full rounded-xl border border-[#1F7A5E]/20 bg-[#FBF9F5] px-3 py-3 text-sm text-[#111613] outline-none transition focus:border-[#1F7A5E]"
+                      className="mt-2 w-full rounded-xl border border-[#1F7A5E]/20 bg-[#FBF9F5] px-3 py-3 text-sm tabular-nums text-[#111613] outline-none transition-[border-color,box-shadow,background-color] duration-200 focus:border-[#1F7A5E] focus:bg-white focus:ring-4 focus:ring-[#1F7A5E]/10"
                       dir="ltr"
                     />
                   </label>
@@ -210,7 +238,7 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
           <p className="mt-4 text-xs text-[#4A5550]">
             {isArabic ? 'يُحتسب السعر على أساس الوزن الفعلي أو الحجمي، أيهما أكبر.' : 'Rates use actual or volumetric weight, whichever is greater.'}
             {dimensionsValid && (
-              <span className="ms-1" dir="ltr">
+              <span className="ms-1 tabular-nums" dir="ltr">
                 ({chargeWeight.toFixed(2)} kg)
               </span>
             )}
@@ -294,14 +322,12 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
                           )}
                         </div>
                       </div>
-                      <p className="shrink-0 text-xl font-extrabold text-[#0F4C3A]" dir="ltr">
-                        €{rate.priceEur.toFixed(2)}
-                      </p>
+                      <AnimatedPrice value={rate.priceEur} />
                     </div>
                     <p className="mt-4 flex items-center gap-2 text-sm text-[#4A5550]">
                       <Clock3 className="h-4 w-4" />
                       {rate.days
-                        ? `${rate.days} ${isArabic ? 'أيام تقديرياً' : 'estimated days'}`
+                        ? <span className="tabular-nums">{`${rate.days} ${isArabic ? 'أيام تقديرياً' : 'estimated days'}`}</span>
                         : isArabic
                           ? 'مدة التوصيل غير متاحة'
                           : 'Delivery estimate unavailable'}

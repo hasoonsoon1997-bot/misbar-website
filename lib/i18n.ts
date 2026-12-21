@@ -61,10 +61,10 @@ const ar = {
     title: 'كيف تعمل الخدمة؟',
     description: 'أربع خطوات بسيطة لتصل مشترياتك الأوروبية إلى بابك.',
     steps: [
-      { title: 'سجّل واحصل على عنوانك', text: 'نمنحك عنواناً في فرانكفورت لاستخدامه في كل مشترياتك.' },
+      { title: 'سجّل واستلم عنوان فرانكفورت', text: 'احصل على عنوان ألماني افتراضي لاستلام مشترياتك الأوروبية.' },
       { title: 'تسوق من أي متجر أوروبي', text: 'أتمم الشراء واستخدم عنواننا عند الدفع.' },
-      { title: 'نستلم ونفحص ونُجمّع', text: 'نجمع كل طرودك في صندوق واحد ونحسب الشحن النهائي.' },
-      { title: 'نشحن إلى بابك', text: 'شحن جوي مع تتبع حتى التسليم.' },
+      { title: 'نفحص ونُجمّع مشترياتك', text: 'نفحص الطرود ونضمّها في شحنة واحدة قبل الإرسال.' },
+      { title: 'شحن جوي إلى الخليج', text: 'شحن جوي مع تتبع، بما في ذلك مسار متخصص لقطع OEM وشحنات الورش.' },
     ],
   },
   parts: {
@@ -196,10 +196,10 @@ const en: Dictionary = {
     title: 'How It Works',
     description: 'Four simple steps to get your European purchases to your door.',
     steps: [
-      { title: 'Register & get your address', text: 'We give you a Frankfurt address for all purchases.' },
+      { title: 'Register & Frankfurt hub', text: 'Get your virtual German address for European purchases.' },
       { title: 'Shop any EU store', text: 'Checkout using our German address.' },
-      { title: 'We receive, inspect & consolidate', text: 'We combine parcels into one box and calculate final shipping.' },
-      { title: 'We ship to your door', text: 'Air shipping with tracking until delivery.' },
+      { title: 'Inspect & consolidate', text: 'We inspect your parcels and combine them into one shipment.' },
+      { title: 'Air freight to the GCC', text: 'Tracked air shipping, with a specialist track for OEM auto parts and workshop batches.' },
     ],
   },
   parts: {

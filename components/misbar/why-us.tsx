@@ -25,6 +25,7 @@ export function WhyUs() {
           duration: 0.65,
           stagger: 0.08,
           ease: "power3.out",
+          clearProps: "transform",
           scrollTrigger: {
             trigger: sectionRef.current,
             start: "top 82%",
@@ -60,6 +61,11 @@ export function WhyUs() {
               <article
                 key={card.title}
                 data-reveal-card
+                onPointerMove={(event) => {
+                  const bounds = event.currentTarget.getBoundingClientRect();
+                  event.currentTarget.style.setProperty("--spotlight-x", `${event.clientX - bounds.left}px`);
+                  event.currentTarget.style.setProperty("--spotlight-y", `${event.clientY - bounds.top}px`);
+                }}
                 className={`architectural-spotlight group relative overflow-hidden rounded-3xl border p-7 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-8 ${
                   isLeadCard
                     ? "border-[#0F4C3A] bg-[#0F4C3A] text-white md:col-span-2 lg:col-span-2"

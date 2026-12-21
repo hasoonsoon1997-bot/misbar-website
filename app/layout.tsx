@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import { Cairo, Space_Grotesk } from "next/font/google";
+import { IBM_Plex_Sans_Arabic, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 import { LanguageProvider } from "@/components/misbar/language-provider";
+import { SmoothScrollProvider } from "@/components/misbar/SmoothScrollProvider";
 import { OrganizationSchema } from "@/components/seo/schemas";
 
-const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo", display: "swap" });
+const arabicSans = IBM_Plex_Sans_Arabic({
+  subsets: ["arabic", "latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-ibm-plex-arabic",
+  display: "swap",
+});
 const spaceGrotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-space-grotesk", display: "swap" });
 
 export const metadata: Metadata = {
@@ -37,10 +43,12 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="ar" dir="rtl" className={`${cairo.variable} ${spaceGrotesk.variable}`}>
+    <html lang="ar" dir="rtl" className={`${arabicSans.variable} ${spaceGrotesk.variable}`}>
       <body className="w-full overflow-x-clip bg-[#F4F5F4] text-[#111613] antialiased">
         <OrganizationSchema />
-        <LanguageProvider>{children}</LanguageProvider>
+        <SmoothScrollProvider>
+          <LanguageProvider>{children}</LanguageProvider>
+        </SmoothScrollProvider>
       </body>
     </html>
   );
