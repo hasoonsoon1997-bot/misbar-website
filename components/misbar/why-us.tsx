@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export function WhyUs() {
   const sectionRef = useRef<HTMLElement>(null);
-  const { t } = useLanguage();
+  const { t, dir } = useLanguage();
   const icons = [ShieldCheck, PackageCheck, Plane, ReceiptText, Cpu, Headphones];
 
   useGSAP(
@@ -44,6 +44,7 @@ export function WhyUs() {
       ref={sectionRef}
       id="why"
       className="w-full overflow-x-clip bg-[#FBF9F5] py-24 text-[#111613]"
+      dir={dir}
     >
       <div className="container-x relative z-10">
         <div className="mx-auto mb-12 max-w-2xl text-center md:mb-16">
@@ -51,7 +52,7 @@ export function WhyUs() {
           <p className="mt-4 text-lg text-[#4A5550]">{t.why.description}</p>
         </div>
 
-        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
           {t.why.items.map((card, index) => {
             const Icon = icons[index];
             const isLeadCard = index === 1;
@@ -66,15 +67,15 @@ export function WhyUs() {
                   event.currentTarget.style.setProperty("--spotlight-x", `${event.clientX - bounds.left}px`);
                   event.currentTarget.style.setProperty("--spotlight-y", `${event.clientY - bounds.top}px`);
                 }}
-                className={`architectural-spotlight group relative overflow-hidden rounded-3xl border p-7 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-8 ${
+                className={`architectural-spotlight group relative w-full min-w-0 overflow-hidden rounded-3xl border p-7 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-8 ${
                   isLeadCard
-                    ? "border-[#0F4C3A] bg-[#0F4C3A] text-white md:col-span-2 lg:col-span-2"
+                    ? "border-[#0F4C3A] bg-[#0F4C3A] text-white"
                     : "border-[#DCE2DE] bg-white text-[#111613] hover:border-[#0F4C3A]"
                 }`}
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute end-6 top-5 z-10 font-sans text-5xl font-semibold tracking-tight ${
+                  className={`absolute end-6 top-5 z-10 font-sans text-5xl font-semibold tabular-nums tracking-tight ${
                     isLeadCard ? "text-white/15" : "text-[#0F4C3A]/10"
                   }`}
                 >

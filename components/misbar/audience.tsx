@@ -42,6 +42,7 @@ export function Audience() {
       ref={sectionRef}
       id="services"
       className="relative w-full overflow-x-clip bg-[#F4F5F4] py-24 text-[#111613]"
+      dir={dir}
     >
       <div aria-hidden="true" className="absolute right-1/4 top-0 h-96 w-96 rounded-full bg-[#1F7A5E]/5 blur-[120px]" />
 
@@ -58,20 +59,30 @@ export function Audience() {
               <article
                 key={card.tag}
                 data-reveal-card
-                className="architectural-spotlight group relative overflow-hidden rounded-3xl border border-[#DCE2DE] bg-white p-7 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#0F4C3A] hover:shadow-xl sm:p-9"
+                className="architectural-spotlight group relative overflow-hidden rounded-3xl border border-[#DCE2DE] bg-white p-6 transition-[border-color,box-shadow,transform] duration-300 hover:-translate-y-1 hover:border-[#0F4C3A] hover:shadow-xl md:p-7"
               >
                 <div className="relative z-10">
-                  <div className="mb-6 inline-flex size-14 items-center justify-center rounded-2xl bg-[#E6EFEA] text-[#0F4C3A] transition-transform duration-300 group-hover:scale-105">
-                    <Icon aria-hidden="true" className="size-7" />
+                  <div className="mb-4 flex items-center justify-between">
+                    <div className="inline-flex size-12 items-center justify-center rounded-2xl bg-[#E6EFEA] text-[#0F4C3A] transition-transform duration-300 group-hover:scale-105">
+                      <Icon aria-hidden="true" className="size-6" />
+                    </div>
+                    <span
+                      className={`inline-flex items-center rounded-full border px-3 py-1.5 text-xs font-bold tracking-[0.12em] ${
+                        card.tag === "B2B"
+                          ? "border-emerald-500/20 bg-[#0F4C3A] text-white"
+                          : "border-[#DCE2DE] bg-white text-[#111613]"
+                      }`}
+                    >
+                      {card.tag}
+                    </span>
                   </div>
-                  <span className="mb-3 block text-xs font-bold tracking-[0.16em] text-[#1F7A5E]">{card.tag}</span>
                   <h3 className="text-2xl font-bold text-[#111613]">{card.title}</h3>
                   <p className="mt-4 leading-relaxed text-[#4A5550]">{card.desc}</p>
 
-                  <ul dir={dir} className="mt-6 space-y-3 text-right">
+                  <ul className="mt-4 space-y-2.5 text-right">
                     {card.points.map((item) => (
                       <li key={item} className="flex items-start gap-3 text-sm leading-6 text-[#4A5550]">
-                        <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-[#1F7A5E]" />
+                        <Check aria-hidden="true" className="mt-1 size-4 shrink-0 text-[#34D399]" />
                         <span>{item}</span>
                       </li>
                     ))}
