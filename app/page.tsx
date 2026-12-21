@@ -6,10 +6,10 @@ import { Navbar } from '@/components/misbar/navbar'
 import { Hero } from '@/components/misbar/hero'
 import { Audience } from '@/components/misbar/audience'
 import { WhyUs } from '@/components/misbar/why-us'
-import { HowItWorks } from '@/components/misbar/how-it-works'
 import { Parts } from '@/components/misbar/parts'
 import { ShippingInfo } from '@/components/misbar/shipping-info'
 import { AdditionalServices } from '@/components/misbar/AdditionalServices'
+import { OrbitalGlobeSection } from '@/components/misbar/OrbitalGlobeSection'
 import { ShippingCalculator } from '@/components/misbar/ShippingCalculator'
 import { RfqForm } from '@/components/misbar/rfq-form'
 import { Footer } from '@/components/misbar/footer'
@@ -43,10 +43,10 @@ function HomeContent() {
         />
         <Audience />
         <WhyUs />
-        <HowItWorks />
         <Parts />
         <ShippingInfo />
         <AdditionalServices />
+        <OrbitalGlobeSection />
         <ShippingCalculator onSelectRate={setSelectedRate} />
         <RfqForm selectedRate={selectedRate} onClearRate={() => setSelectedRate(null)} />
       </main>

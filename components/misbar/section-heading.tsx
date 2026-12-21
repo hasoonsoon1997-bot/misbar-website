@@ -10,7 +10,7 @@ export function SectionHeading({ id, eyebrow, title, description, tone = 'light'
   const isDark = tone === 'dark'
   return (
     <div className="mx-auto max-w-2xl text-center">
-      <p className="text-sm font-semibold uppercase tracking-wider text-[#1F7A5E]">{eyebrow}</p>
+      <p className={`text-sm font-semibold uppercase tracking-wider ${isDark ? 'text-emerald-300' : 'text-[#1F7A5E]'}`}>{eyebrow}</p>
       <h2
         id={id}
         className={`mt-3 text-balance text-3xl font-bold leading-tight md:text-4xl ${isDark ? 'text-white' : 'text-[#0F4C3A]'}`}
