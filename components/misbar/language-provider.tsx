@@ -30,7 +30,7 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
 
   return (
     <LanguageContext.Provider value={value}>
-      <div dir={dir} lang={lang} className={lang === 'ar' ? 'font-arabic' : 'font-sans'}>
+      <div dir={dir} lang={lang} className={`w-full overflow-x-clip pb-24 md:pb-0 ${lang === 'ar' ? 'font-arabic' : 'font-sans'}`}>
         {children}
       </div>
     </LanguageContext.Provider>

@@ -127,31 +127,31 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
   const cheapestPrice = rates?.length ? Math.min(...rates.map((rate) => rate.priceEur)) : null
 
   return (
-    <section className="relative overflow-hidden bg-[#08172b] py-20 text-white sm:py-24" dir={dir}>
+    <section id="calculator" className="relative overflow-hidden bg-[#FBF9F5] py-20 text-[#111613] sm:py-24" dir={dir}>
       <div className="container-x relative z-10 mx-auto max-w-5xl">
         <div className="mx-auto mb-10 max-w-2xl text-center">
-          <span className="inline-flex items-center gap-2 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-2 text-sm font-semibold text-yellow-400">
+          <span className="inline-flex items-center gap-2 rounded-full border border-[#1F7A5E]/20 bg-[#1F7A5E]/5 px-4 py-2 text-sm font-semibold text-[#0F4C3A]">
             <Truck className="h-4 w-4" />
             {isArabic ? 'حاسبة الشحن' : 'Shipping calculator'}
           </span>
           <h2 className="mt-5 text-3xl font-bold sm:text-4xl">
             {isArabic ? 'احسب تكلفة شحنتك' : 'Calculate your shipping cost'}
           </h2>
-          <p className="mt-3 text-gray-400">
+          <p className="mt-3 text-[#4A5550]">
             {isArabic
               ? 'قارن أسعار UPS وDHL وFedEx حسب الوزن والأبعاد والوجهة.'
               : 'Compare UPS, DHL and FedEx rates by weight, dimensions and destination.'}
           </p>
         </div>
 
-        <form onSubmit={calculateRates} className="rounded-3xl border border-white/10 bg-white/[0.04] p-6 shadow-2xl sm:p-8">
+        <form onSubmit={calculateRates} className="rounded-3xl border border-[#1F7A5E]/15 bg-white p-6 shadow-xl shadow-[#0F4C3A]/5 sm:p-8">
           <div className="grid gap-5 sm:grid-cols-2">
-            <label className="text-sm font-semibold text-gray-300">
+            <label className="text-sm font-semibold text-[#4A5550]">
               {isArabic ? 'بلد الوجهة' : 'Destination country'}
               <select
                 value={countryCode}
                 onChange={(event) => setCountryCode(event.target.value as (typeof COUNTRIES)[number]['code'])}
-                className="mt-2 w-full rounded-xl border border-white/10 bg-[#0b1f3a] px-4 py-3 text-white outline-none transition focus:border-yellow-500"
+                className="mt-2 w-full rounded-xl border border-[#1F7A5E]/20 bg-[#FBF9F5] px-4 py-3 text-[#111613] outline-none transition focus:border-[#1F7A5E]"
               >
                 {COUNTRIES.map((country) => (
                   <option key={country.code} value={country.code}>
@@ -161,9 +161,9 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
               </select>
             </label>
 
-            <label className="text-sm font-semibold text-gray-300">
+            <label className="text-sm font-semibold text-[#4A5550]">
               <span className="flex items-center gap-2">
-                <Weight className="h-4 w-4 text-yellow-500" />
+                <Weight className="h-4 w-4 text-[#1F7A5E]" />
                 {isArabic ? 'الوزن (كجم)' : 'Weight (kg)'}
               </span>
               <input
@@ -173,14 +173,14 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
                 required
                 value={weightKg}
                 onChange={(event) => setWeightKg(event.target.value)}
-                className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-4 py-3 text-white outline-none transition focus:border-yellow-500"
+                className="mt-2 w-full rounded-xl border border-[#1F7A5E]/20 bg-[#FBF9F5] px-4 py-3 text-[#111613] outline-none transition focus:border-[#1F7A5E]"
                 dir="ltr"
               />
             </label>
 
             <fieldset className="sm:col-span-2">
-              <legend className="mb-2 flex items-center gap-2 text-sm font-semibold text-gray-300">
-                <Ruler className="h-4 w-4 text-yellow-500" />
+              <legend className="mb-2 flex items-center gap-2 text-sm font-semibold text-[#4A5550]">
+                <Ruler className="h-4 w-4 text-[#1F7A5E]" />
                 {isArabic ? 'أبعاد الطرد (سم)' : 'Parcel dimensions (cm)'}
               </legend>
               <div className="grid grid-cols-3 gap-3">
@@ -189,7 +189,7 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
                   { label: isArabic ? 'العرض' : 'Width', value: widthCm, setter: setWidthCm },
                   { label: isArabic ? 'الارتفاع' : 'Height', value: heightCm, setter: setHeightCm },
                 ].map((dimension) => (
-                  <label key={dimension.label} className="text-xs text-gray-400">
+                  <label key={dimension.label} className="text-xs text-[#4A5550]">
                     {dimension.label}
                     <input
                       type="number"
@@ -198,7 +198,7 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
                       required
                       value={dimension.value}
                       onChange={(event) => dimension.setter(event.target.value)}
-                      className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 px-3 py-3 text-sm text-white outline-none transition focus:border-yellow-500"
+                      className="mt-2 w-full rounded-xl border border-[#1F7A5E]/20 bg-[#FBF9F5] px-3 py-3 text-sm text-[#111613] outline-none transition focus:border-[#1F7A5E]"
                       dir="ltr"
                     />
                   </label>
@@ -207,7 +207,7 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
             </fieldset>
           </div>
 
-          <p className="mt-4 text-xs text-gray-500">
+          <p className="mt-4 text-xs text-[#4A5550]">
             {isArabic ? 'يُحتسب السعر على أساس الوزن الفعلي أو الحجمي، أيهما أكبر.' : 'Rates use actual or volumetric weight, whichever is greater.'}
             {dimensionsValid && (
               <span className="ms-1" dir="ltr">
@@ -219,7 +219,7 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
           <button
             type="submit"
             disabled={isLoading}
-            className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-yellow-500 px-6 py-4 font-bold text-black transition hover:bg-yellow-400 disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-[#0F4C3A] px-6 py-4 font-bold text-white transition hover:bg-[#1F7A5E] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading ? (
               <>
@@ -266,39 +266,39 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
                     initial={{ opacity: 0, y: 14 }}
                     animate={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.3, delay: index * 0.06 }}
-                    className={`rounded-2xl border bg-white/[0.04] p-5 ${
-                      isCheapest ? 'border-yellow-500/50' : 'border-white/10'
+                    className={`rounded-2xl border bg-white p-5 ${
+                      isCheapest ? 'border-[#1F7A5E]/50' : 'border-[#1F7A5E]/15'
                     }`}
                   >
                     <div className="flex items-start justify-between gap-4">
                       <div>
                         <div className="flex items-center gap-2">
-                          <span className="grid h-10 w-10 place-items-center rounded-xl bg-yellow-500/10 text-yellow-400">
+                          <span className="grid h-10 w-10 place-items-center rounded-xl bg-[#1F7A5E]/10 text-[#0F4C3A]">
                             <Truck className="h-5 w-5" />
                           </span>
                           <div>
                             <h3 className="font-bold">{rate.carrier}</h3>
-                            <p className="text-sm text-gray-400">{rate.service}</p>
+                            <p className="text-sm text-[#4A5550]">{rate.service}</p>
                           </div>
                         </div>
                         <div className="mt-3 flex flex-wrap gap-2">
                           {isCheapest && (
-                            <span className="rounded-full bg-emerald-500/15 px-2.5 py-1 text-xs font-semibold text-emerald-300">
+                            <span className="rounded-full bg-emerald-500/10 px-2.5 py-1 text-xs font-semibold text-[#0F4C3A]">
                               {isArabic ? 'الأقل سعراً' : 'Cheapest'}
                             </span>
                           )}
                           {isFastest && (
-                            <span className="rounded-full bg-sky-500/15 px-2.5 py-1 text-xs font-semibold text-sky-300">
+                            <span className="rounded-full bg-sky-500/10 px-2.5 py-1 text-xs font-semibold text-sky-800">
                               {isArabic ? 'الأسرع' : 'Fastest'}
                             </span>
                           )}
                         </div>
                       </div>
-                      <p className="shrink-0 text-xl font-extrabold text-yellow-400" dir="ltr">
+                      <p className="shrink-0 text-xl font-extrabold text-[#0F4C3A]" dir="ltr">
                         €{rate.priceEur.toFixed(2)}
                       </p>
                     </div>
-                    <p className="mt-4 flex items-center gap-2 text-sm text-gray-400">
+                    <p className="mt-4 flex items-center gap-2 text-sm text-[#4A5550]">
                       <Clock3 className="h-4 w-4" />
                       {rate.days
                         ? `${rate.days} ${isArabic ? 'أيام تقديرياً' : 'estimated days'}`
@@ -312,7 +312,7 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
                         onSelectRate({ ...rate, days: rate.days === null ? '' : String(rate.days) })
                         document.getElementById('rfq')?.scrollIntoView({ behavior: 'smooth' })
                       }}
-                      className="mt-5 w-full rounded-xl border border-yellow-500/40 px-4 py-3 text-sm font-semibold text-yellow-400 transition hover:bg-yellow-500/10"
+                      className="mt-5 w-full rounded-xl border border-[#1F7A5E]/30 px-4 py-3 text-sm font-semibold text-[#0F4C3A] transition hover:bg-[#1F7A5E]/5"
                     >
                       {isArabic ? 'اختر هذا الناقل' : 'Choose this carrier'}
                     </button>
@@ -324,7 +324,7 @@ export function ShippingCalculator({ onSelectRate }: { onSelectRate: (rate: Sele
         </AnimatePresence>
 
         {rates && usingFallback && (
-          <p className="mt-3 text-xs text-gray-500">
+          <p className="mt-3 text-xs text-[#4A5550]">
             {isArabic ? 'الأسعار البديلة تقديرية وقد تختلف عن السعر النهائي للناقل.' : 'Fallback prices are estimates and may differ from the carrier’s final quote.'}
           </p>
         )}

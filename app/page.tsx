@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from 'react'
-import { LanguageProvider } from '@/components/misbar/language-provider'
 import { useLanguage } from '@/components/misbar/language-provider'
 import { Navbar } from '@/components/misbar/navbar'
 import { Hero } from '@/components/misbar/hero'
@@ -14,7 +13,6 @@ import { AdditionalServices } from '@/components/misbar/AdditionalServices'
 import { ShippingCalculator } from '@/components/misbar/ShippingCalculator'
 import { RfqForm } from '@/components/misbar/rfq-form'
 import { Footer } from '@/components/misbar/footer'
-import { WhatsAppButton } from '@/components/misbar/whatsapp-button'
 import { FAQPageSchema, ServiceSchema } from '@/components/seo/schemas'
 
 function HomeContent() {
@@ -33,7 +31,7 @@ function HomeContent() {
       <ServiceSchema />
 
       <Navbar />
-      <main>
+      <main className="w-full overflow-x-clip">
         <Hero
           badge={t.hero.badge}
           title={t.hero.title}
@@ -53,15 +51,10 @@ function HomeContent() {
         <RfqForm selectedRate={selectedRate} onClearRate={() => setSelectedRate(null)} />
       </main>
       <Footer />
-      <WhatsAppButton />
     </>
   )
 }
 
 export default function Page() {
-  return (
-    <LanguageProvider>
-      <HomeContent />
-    </LanguageProvider>
-  )
+  return <HomeContent />
 }

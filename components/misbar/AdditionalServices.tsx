@@ -21,7 +21,7 @@ export function AdditionalServices() {
   const { lang } = useLanguage()
 
   return (
-    <section className="relative overflow-hidden bg-[#08172b] py-20 sm:py-24">
+    <section className="relative overflow-hidden bg-[#FBF9F5] py-20 text-[#111613] sm:py-24">
       <div className="container-x relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -30,10 +30,10 @@ export function AdditionalServices() {
           transition={{ duration: 0.5 }}
           className="mx-auto mb-12 max-w-2xl text-center"
         >
-          <p className="text-sm font-semibold uppercase tracking-wider text-yellow-500">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#1F7A5E]">
             {lang === 'ar' ? 'خدمات إضافية' : 'Optional extras'}
           </p>
-          <h2 className="mt-3 text-3xl font-bold text-white sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-bold text-[#111613] sm:text-4xl">
             {lang === 'ar' ? 'خدمات إضافية تحتاجها' : 'Additional services you need'}
           </h2>
         </motion.div>
@@ -51,20 +51,20 @@ export function AdditionalServices() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.2 }}
                 transition={{ duration: 0.4, delay: index * 0.06 }}
-                className="rounded-2xl border border-white/10 bg-white/[0.04] p-6 transition-colors hover:border-yellow-500/40"
+                className="rounded-2xl border border-[#1F7A5E]/15 bg-white p-6 transition-colors hover:border-[#1F7A5E]/40"
               >
                 <div className="flex items-start justify-between gap-4">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-yellow-500/10 text-yellow-500">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-[#1F7A5E]/10 text-[#0F4C3A]">
                     <Icon className="h-5 w-5" />
                   </span>
-                  <span className="text-sm font-bold text-yellow-500" dir="auto">
+                  <span className="text-sm font-bold text-[#0F4C3A]" dir="auto">
                     {lang === 'ar' ? service.priceLabelAr : service.priceLabelEn}
                   </span>
                 </div>
-                <h3 className="mt-5 text-lg font-bold text-white">
+                <h3 className="mt-5 text-lg font-bold text-[#111613]">
                   {lang === 'ar' ? service.titleAr : service.titleEn}
                 </h3>
-                <p className="mt-2 text-sm leading-relaxed text-gray-400">
+                <p className="mt-2 text-sm leading-relaxed text-[#4A5550]">
                   {lang === 'ar' ? service.descAr : service.descEn}
                 </p>
               </motion.article>

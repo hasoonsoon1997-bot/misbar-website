@@ -1,7 +1,14 @@
 "use client";
 
-import { CheckCircle2 } from "lucide-react";
+import { useRef } from "react";
+import { useGSAP } from "@gsap/react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { ArrowUpRight, MessageCircle } from "lucide-react";
+import { config } from "@/lib/config";
 import { useLanguage } from "./language-provider";
+
+gsap.registerPlugin(ScrollTrigger);
 
 export function Hero({
   badge,
@@ -20,74 +27,154 @@ export function Hero({
   secondaryCta: string;
   trust: string[];
 }) {
+  const heroRef = useRef<HTMLElement>(null);
   const { lang } = useLanguage();
+  const phoneNumber = config.whatsappNumber.replace("+", "");
+  const whatsappMessage = encodeURIComponent(
+    lang === "ar"
+      ? "مرحباً مسبار، لدي استفسار عن الشحن من ألمانيا إلى الخليج."
+      : "Hello Misbar, I have a question about forwarding from Germany to the GCC.",
+  );
+
+  useGSAP(
+    () => {
+      const media = gsap.matchMedia();
+      const video = heroRef.current?.querySelector<HTMLVideoElement>("[data-hero-video]");
+
+      media.add("(prefers-reduced-motion: no-preference)", () => {
+        if (video) {
+          gsap.fromTo(video, { scale: 1.12 }, { scale: 1, duration: 1.4, ease: "power4.out" });
+          gsap.to(video, {
+            yPercent: 3,
+            scale: 1.04,
+            ease: "none",
+            scrollTrigger: {
+              trigger: heroRef.current,
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+        }
+
+        const revealItems = gsap.utils.toArray<HTMLElement>("[data-hero-reveal]", heroRef.current);
+        gsap.from(revealItems, {
+          yPercent: 110,
+          opacity: 0,
+          duration: 0.9,
+          stagger: 0.12,
+          ease: "power4.out",
+        });
+      });
+
+      media.add("(prefers-reduced-motion: reduce)", () => {
+        video?.pause();
+      });
+
+      return () => media.revert();
+    },
+    { scope: heroRef },
+  );
 
   return (
-    <section id="top" className="relative overflow-hidden bg-black text-white min-h-[90vh] flex items-center">
-      {/* خلفية سينمائية (صورة فاخرة مع حركة تكبير بطيئة) */}
-      <div 
-        className="absolute inset-0 w-full h-full z-0 bg-cover bg-center"
-        style={{
-          backgroundImage: `url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=80&w=2070')`,
-          animation: 'kenburns 20s ease-in-out infinite alternate'
-        }}
+    <section
+      ref={heroRef}
+      id="top"
+      className="relative m-3 min-h-[88vh] overflow-hidden rounded-3xl bg-[#111613] text-white md:m-6"
+    >
+      <video
+        data-hero-video
+        aria-hidden="true"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        className="absolute inset-0 h-full w-full object-cover"
+      >
+        <source src="/hero-bg.mp4.mp4" type="video/mp4" />
+      </video>
+
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-r from-[#111613]/95 via-[#111613]/75 to-[#111613]/20 rtl:bg-gradient-to-l"
       />
+      <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-[#111613]/45 via-transparent to-[#111613]/10" />
 
-      {/* طبقة تعتيم متدرجة */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/60 to-black z-10" />
+      <div className="relative z-10 flex min-h-[88vh] flex-col justify-center px-6 pb-32 pt-20 sm:px-10 md:px-16 lg:px-20">
+        <div className="max-w-3xl">
+          <div className="overflow-hidden">
+            <p
+              data-hero-reveal
+              dir="ltr"
+              className="inline-flex items-center gap-2 text-[0.65rem] font-semibold tracking-[0.16em] text-[#34D399] sm:text-xs"
+            >
+              <span aria-hidden="true" className="size-1.5 rounded-full bg-[#34D399]" />
+              {badge}
+            </p>
+          </div>
 
-      <div className="container-x relative z-20 py-24 sm:py-32 w-full">
-        <div className="mx-auto max-w-4xl text-center space-y-8">
-          
-          <span className="inline-flex items-center gap-2 rounded-full border border-yellow-500/40 bg-black/50 backdrop-blur-md px-5 py-2 text-sm font-medium text-yellow-500 shadow-xl">
-            <span className="h-2 w-2 rounded-full bg-yellow-500 animate-pulse" />
-            {badge}
-          </span>
+          <div className="mt-6 overflow-hidden">
+            <h1 data-hero-reveal className="max-w-3xl text-balance text-4xl font-semibold leading-[1.13] tracking-[-0.045em] text-white sm:text-5xl md:text-6xl lg:text-7xl">
+              {title}
+              <span className="mt-2 block text-[#A7F3D0]">{titleHighlight}</span>
+            </h1>
+          </div>
 
-          <h1 className="text-5xl font-extrabold leading-tight sm:text-6xl lg:text-7xl tracking-tight text-white">
-            {title}
-            <span className="mt-4 block bg-gradient-to-r from-yellow-500 via-yellow-200 to-yellow-500 bg-clip-text text-transparent drop-shadow-lg">
-              {titleHighlight}
-            </span>
-          </h1>
+          <div className="mt-6 max-w-2xl overflow-hidden">
+            <p data-hero-reveal className="text-pretty text-base leading-8 text-white/75 sm:text-lg">
+              {description}
+            </p>
+          </div>
 
-          <p className="mt-6 text-lg text-gray-200 sm:text-xl max-w-2xl mx-auto leading-relaxed">
-            {description}
+          <div className="mt-5 max-w-2xl overflow-hidden">
+            <p data-hero-reveal className="text-sm font-medium text-white/85">
+              <span className="me-2 text-[#34D399]">[{lang === "ar" ? "مسار متخصص" : "SPECIALIZED TRACK"}]</span>
+              {lang === "ar"
+                ? "قطع غيار السيارات الأصلية وتجميع شحنات الورش"
+                : "OEM auto parts & workshop consolidation"}
+            </p>
+          </div>
+
+          <div className="mt-8 flex flex-col gap-3 overflow-hidden sm:flex-row sm:items-center">
+            <div data-hero-reveal className="flex flex-col gap-3 sm:flex-row">
+              <a
+                href="#calculator"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#0F4C3A] px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-[#1F7A5E]"
+              >
+                {primaryCta}
+                <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+              </a>
+              <a
+                href={`https://wa.me/${phoneNumber}?text=${whatsappMessage}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border border-white/30 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-colors hover:bg-white/15"
+              >
+                <MessageCircle aria-hidden="true" className="h-4 w-4" />
+                {secondaryCta}
+              </a>
+            </div>
+          </div>
+
+          <p dir="auto" className="mt-6 max-w-2xl text-xs leading-6 text-white/65 sm:text-sm">
+            {trust.join("  ·  ")}
           </p>
-
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <a href="#rfq" className="group relative inline-flex items-center justify-center gap-2 rounded-xl bg-yellow-500 px-8 py-4 text-lg font-bold text-black transition-all hover:bg-yellow-400 hover:scale-105 shadow-[0_0_20px_rgba(245,165,36,0.3)]">
-              {primaryCta}
-            </a>
-            <a href="#how" className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white/30 bg-white/10 px-8 py-4 text-lg font-bold text-white backdrop-blur-md transition-all hover:bg-white/20">
-              {secondaryCta}
-            </a>
-          </div>
-
-          <div className="mt-5 inline-flex items-center gap-2 rounded-full border border-yellow-500/30 bg-yellow-500/10 px-4 py-2 text-sm font-semibold text-yellow-300">
-            <span className="h-2 w-2 rounded-full bg-yellow-400" />
-            {lang === "ar" ? "تخزين مجاني لمدة 14 يومًا" : "14 days free storage"}
-          </div>
-
-          <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {trust.map((item, idx) => (
-              <div key={idx} className="flex items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm font-medium text-white backdrop-blur-md">
-                <CheckCircle2 className="h-4 w-4 text-yellow-500 shrink-0" />
-                <span>{item}</span>
-              </div>
-            ))}
-          </div>
-          
         </div>
       </div>
 
-      {/* كود CSS لحركة التكبير السينمائية */}
-      <style dangerouslySetInnerHTML={{__html: `
-        @keyframes kenburns {
-          0% { transform: scale(1); }
-          100% { transform: scale(1.15); }
-        }
-      `}} />
+      <div
+        dir="ltr"
+        className="absolute inset-x-6 bottom-5 z-10 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-white/20 pt-4 text-[0.6rem] font-medium uppercase tracking-[0.14em] text-white/75 sm:inset-x-10 sm:bottom-7 sm:text-xs md:inset-x-16 lg:inset-x-20"
+      >
+        <span>DE Hub</span>
+        <span aria-hidden="true" className="text-[#34D399]">→</span>
+        <span>Consolidation</span>
+        <span aria-hidden="true" className="text-[#34D399]">→</span>
+        <span>Air Freight</span>
+        <span aria-hidden="true" className="text-[#34D399]">→</span>
+        <span>GCC</span>
+      </div>
     </section>
   );
 }
