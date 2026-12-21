@@ -10,6 +10,7 @@ import { HowItWorks } from '@/components/misbar/how-it-works'
 import { Parts } from '@/components/misbar/parts'
 import { ShippingInfo } from '@/components/misbar/shipping-info'
 import { AdditionalServices } from '@/components/misbar/AdditionalServices'
+import { ShippingCalculator } from '@/components/misbar/ShippingCalculator'
 import { RfqForm } from '@/components/misbar/rfq-form'
 import { Footer } from '@/components/misbar/footer'
 import { WhatsAppButton } from '@/components/misbar/whatsapp-button'
@@ -41,6 +42,7 @@ function HomeContent() {
         <Parts />
         <ShippingInfo />
         <AdditionalServices />
+        <ShippingCalculator />
         <RfqForm />
       </main>
       <Footer />
